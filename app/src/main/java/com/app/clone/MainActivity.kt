@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.unit.dp
 import java.io.File
 import java.io.FileInputStream
@@ -77,8 +78,13 @@ class MainActivity : ComponentActivity() {
         tick++
     }
 
+    @OptIn(ExperimentalLayoutApi::class)
     @Composable
     private fun Screen() {
+        // Keyboard ditutup (mis. tombol Kembali): lepas fokus agar kursor berhenti berkedip.
+        val focus = LocalFocusManager.current
+        val keyboardOpen = WindowInsets.isImeVisible
+        LaunchedEffect(keyboardOpen) { if (!keyboardOpen) focus.clearFocus() }
         val connected = remember(tick) {
             !work && packageManager.queryIntentActivities(
                 Intent(AdminReceiver.MANAGE), PackageManager.MATCH_DEFAULT_ONLY

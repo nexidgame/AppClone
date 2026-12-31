@@ -5,7 +5,7 @@
     <intent><action android:name="com.app.clone.MANAGE"/></intent>
   </queries>
   <application android:label="App Clone" android:icon="@mipmap/ic_launcher" android:theme="@style/T" android:allowBackup="false">
-    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop">
+    <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:windowSoftInputMode="adjustResize">
       <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
       <intent-filter><action android:name="android.app.action.PROVISIONING_SUCCESSFUL"/><category android:name="android.intent.category.DEFAULT"/></intent-filter>
     </activity>
