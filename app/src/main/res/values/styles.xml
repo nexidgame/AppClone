@@ -1,0 +1,12 @@
+<resources>
+  <color name="bg">#F4F8FF</color><color name="primary">#3B82F6</color>
+  <style name="T" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:colorPrimary">@color/primary</item>
+    <item name="android:colorAccent">@color/primary</item>
+    <item name="android:windowBackground">@color/bg</item>
+    <item name="android:statusBarColor">@color/bg</item>
+    <item name="android:navigationBarColor">@color/bg</item>
+    <item name="android:windowLightStatusBar">true</item>
+    <item name="android:windowLightNavigationBar">true</item>
+  </style>
+</resources>
